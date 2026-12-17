@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+      Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+
+@layer components {
+  /* Primary Storefront Pill Button */
+  .store-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: #0071e3;
+    padding: 0.75rem 1.35rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #ffffff;
+    transition: background-color 180ms ease, transform 180ms ease;
+  }
+
+  .store-pill-btn:hover {
+    background-color: #0077ed;
+  }
+
+  .store-pill-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Apple.com Stand-Alone Card Elevation */
+  .apple-card {
+    transition: transform 340ms cubic-bezier(0.28, 0.11, 0.32, 1),
+      box-shadow 340ms cubic-bezier(0.28, 0.11, 0.32, 1);
+  }
+
+  .apple-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.09);
+  }
+
+  /* Stand-Alone Device Animation (90s motion then settles) */
+  .apple-device-float {
+    animation: appleDeviceFloat90s 90s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1 forwards;
+    will-change: transform, filter;
+  }
+
+  .apple-card:hover .apple-device-float,
+  .group:hover .apple-device-float {
+    transform: translate3d(0, -6px, 0) scale(1.04);
+  }
+
+  /* Studio Ground Shadow Under Stand-Alone Hardware */
+  .apple-studio-shadow {
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.14));
+  }
+
+  .dark .apple-studio-shadow {
+    filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Standing-Alone Product Image Reveal */
+  .apple-img-reveal {
+    opacity: 1;
+    transition: opacity 380ms cubic-bezier(0.28, 0.11, 0.32, 1),
+      transform 420ms cubic-bezier(0.28, 0.11, 0.32, 1);
+  }
+
+  .apple-img-reveal.is-loading {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+
+  .apple-img-reveal.is-loaded {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Mobile Drawer Stagger Items */
+  .apple-menu-item {
+    opacity: 0;
+    animation: appleMenuFadeUp 340ms cubic-bezier(0.28, 0.11, 0.32, 1) forwards;
+  }
+
+  /* Featured Models Horizontal Carousel Track */
+  .featured-scroll-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .featured-scroll-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Dedicated Brand Logo Floating Animation (90s then settles) */
+  .logo-float {
+    animation: logoFloat90s 90s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1 forwards;
+    will-change: transform, filter;
+  }
+
+  /* Big Cards: Active for 1m 30s (90s), then returns cleanly to normal white */
+  .adg-promo-colour-shift,
+  .adg-big-card-wash {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #ffffff;
+    animation: adgVideoColourShift90s 90s ease-in-out 1 forwards;
+    will-change: background-color;
+  }
+
+  .adg-promo-colour-shift::before,
+  .adg-big-card-wash::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.52), transparent 52%),
+      radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.38), transparent 55%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.92) 100%);
+    animation: adgBigCardDrift90s 90s ease-in-out 1 forwards;
+    will-change: transform, opacity;
+  }
+
+  .dark .adg-promo-colour-shift,
+  .dark .adg-big-card-wash {
+    background-color: #000000;
+    animation: adgVideoColourShiftDark90s 90s ease-in-out 1 forwards;
+  }
+
+  .dark .adg-promo-colour-shift::before,
+  .dark .adg-big-card-wash::before {
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.08), transparent 52%),
+      radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.06), transparent 55%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.9) 100%);
+  }
+
+  .adg-promo-colour-shift > *,
+  .adg-big-card-wash > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Varied Product Card Backdrop + 90s Motion That Becomes Stagnant */
+  .adg-varied-card-wrap {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .adg-varied-motion-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    animation: adgCardMotion90s 90s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+    will-change: transform, opacity;
+  }
+
+  .adg-varied-petal {
+    position: absolute;
+    border-radius: 36px 9999px 36px 9999px;
+    opacity: 0.72;
+  }
+}
+
+/* Cycles through soft pastel shades across 1m 30s (90s), then returns to normal white */
+@keyframes adgVideoColourShift90s {
+  0% {
+    background-color: #f7dce4;
+  }
+  16% {
+    background-color: #f7e4d4;
+  }
+  32% {
+    background-color: #e9f3d2;
+  }
+  48% {
+    background-color: #d9ebf9;
+  }
+  64% {
+    background-color: #f7dce4;
+  }
+  80% {
+    background-color: #f7e4d4;
+  }
+  92% {
+    background-color: #fcf7f8;
+  }
+  100% {
+    background-color: #ffffff;
+  }
+}
+
+@keyframes adgVideoColourShiftDark90s {
+  0% {
+    background-color: #2b1825;
+  }
+  16% {
+    background-color: #2e1f15;
+  }
+  32% {
+    background-color: #1b2a19;
+  }
+  48% {
+    background-color: #162536;
+  }
+  64% {
+    background-color: #2b1825;
+  }
+  80% {
+    background-color: #2e1f15;
+  }
+  92% {
+    background-color: #0b0b0c;
+  }
+  100% {
+    background-color: #000000;
+  }
+}
+
+@keyframes adgBigCardDrift90s {
+  0% {
+    transform: translate3d(-14px, -6px, 0) scale(1.02);
+    opacity: 0.95;
+  }
+  25% {
+    transform: translate3d(14px, 6px, 0) scale(1.05);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-10px, 4px, 0) scale(1.03);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translate3d(8px, -4px, 0) scale(1.01);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes adgCardMotion90s {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(-10px, 6px, 0) scale(0.95) rotate(-4deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(8px, -6px, 0) scale(1.04) rotate(5deg);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translate3d(-4px, -2px, 0) scale(1.01) rotate(2deg);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes appleDeviceFloat90s {
+  0% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -6px, 0) rotate(0.9deg);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) rotate(-0.7deg);
+  }
+  75% {
+    transform: translate3d(0, -5px, 0) rotate(0.4deg);
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+}
+
+@keyframes logoFloat90s {
+  0% {
+    transform: translate3d(0, 0px, 0) rotate(-1.5deg) scale(1);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
+  }
+  30% {
+    transform: translate3d(0, -6px, 0) rotate(1.6deg) scale(1.03);
+    filter: drop-shadow(0 14px 22px rgba(255, 107, 0, 0.26));
+  }
+  60% {
+    transform: translate3d(0, -3px, 0) rotate(-0.8deg) scale(1.015);
+    filter: drop-shadow(0 10px 18px rgba(34, 211, 238, 0.2));
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg) scale(1);
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.16));
+  }
+}
+
+@keyframes appleMenuFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-float,
+  .apple-menu-item,
+  .apple-device-float,
+  .adg-promo-colour-shift,
+  .adg-promo-colour-shift::before,
+  .adg-big-card-wash,
+  .adg-big-card-wash::before,
+  .adg-varied-motion-layer {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .apple-card,
+  .apple-img-reveal {
+    transition: none;
+  }
+}
